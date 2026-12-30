@@ -23,7 +23,7 @@ html,body{background:#122a30;color:#f4fff9}
 .bottom{position:relative;bottom:auto;left:auto;right:auto;margin:0;display:block;padding:9px 12px max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#173b40,#102d32);border-top:1px solid #adc8b75c;pointer-events:auto}
 .inventory{justify-content:space-between;gap:5px;flex-wrap:nowrap;align-items:center;margin-bottom:8px}
 .inv{border-color:#ffffff22;background:#ffffff0c;padding:6px 8px;font-size:11px}
-.reset{height:30px;min-width:32px;font-size:17px;border-color:#ffffff30;background:#ffffff0d}
+.town-link{display:grid;place-items:center;text-decoration:none}.reset{height:30px;min-width:32px;font-size:17px;border-color:#ffffff30;background:#ffffff0d}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .quick button,.upgrade-row button,.overlay button{font:800 12px system-ui;color:#e7f6ec;border:1px solid #ffffff26;border-radius:9px;padding:8px 3px;background:#335b5f;box-shadow:0 2px 0 #0a252a;cursor:pointer}
 .quick button span{display:block;font-size:17px;line-height:1.15;margin-bottom:3px}
@@ -48,7 +48,7 @@ html,body{background:#122a30;color:#f4fff9}
 <div class="hud"><div class="brand">GOLDWORKS<span class="tag" id="region">RIVERBED RUSH</span></div><div class="cash" id="cash">$0</div></div>
 <div class="status"><div class="pill" id="hint">Walk to the ore pile to gather a stack.</div></div>
 <div class="progress"><div class="prog"><span id="goal">Ingots 0/32</span><div class="track"><i id="progress"></i></div></div></div>
-<div class="bottom"><div class="inventory"><span class="inv" id="bag">🎒 0/12</span><span class="inv" id="stock">Ore 0 · Ingots 0</span><button class="reset" id="reset" aria-label="Restart campaign">↻</button></div>
+<div class="bottom"><div class="inventory"><span class="inv" id="bag">🎒 0/12</span><span class="inv" id="stock">Ore 0 · Ingots 0</span><a class="reset town-link" href="../../index.html" aria-label="Return to Bumbletown">⌂</a><button class="reset" id="reset" aria-label="Restart campaign">↻</button></div>
 <div class="quick" aria-label="Walk to a station"><button data-go="raw"><span>⛏️</span>Mine</button><button data-go="cut"><span>⚙️</span>Refine</button><button data-go="serve"><span>🟨</span>Deliver</button><button data-go="cash"><span>🪙</span>Collect</button></div>
 <div class="upgrade-row"><button id="bagUp">Bigger bag</button><button id="bootUp">Faster boots</button><button id="upNext">Build conveyor</button></div><button class="next" id="next">Next region →</button><div class="help">Tap a station to walk · Drag to steer · Stand to work</div></div>
 <div class="overlay" id="complete" role="dialog" aria-modal="true" aria-labelledby="completeTitle"><div class="card"><div class="medal">🏆</div><h1 id="completeTitle">Contract complete!</h1><p id="completeDesc"></p><button id="continue">Next region →</button><button class="secondary" id="stay">Keep building here</button></div></div>
