@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lane Lab · Little Arcade</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101c37;color:#f8fbff;font:600 15px system-ui;overscroll-behavior:none}body{display:grid;place-items:center}main{width:min(100vw,560px);height:100dvh;min-height:400px;display:flex;flex-direction:column;position:relative;background:#182b49;box-shadow:0 0 80px #080d24;overflow:hidden}header{padding:max(12px,env(safe-area-inset-top)) 17px 12px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#233453,#1c2d51);z-index:1;border-bottom:1px solid #a4b6ff35}h1{font-size:23px;letter-spacing:-.8px;margin:0;color:#f8eeae}header small{display:block;color:#adc6ee;font-size:11px;margin-top:3px;letter-spacing:1px}.score{display:flex;gap:12px;text-align:right}.score strong{display:block;color:#fff3bd;font-size:23px;line-height:1.1}.score span{font-size:10px;color:#b1cae9}.scene{flex:1;min-height:0;position:relative;background:#1f3253}canvas{width:100%;height:100%;object-fit:contain;display:block;touch-action:none}footer{padding:10px 12px max(12px,env(safe-area-inset-bottom));background:#172947;border-top:1px solid #a4b6ff35}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.controls button,.overlay button{font:800 14px system-ui;border:1px solid #8aa8e175;border-radius:12px;color:#e8efff;background:#35578a;padding:12px;cursor:pointer;box-shadow:0 3px 0 #0d233b}.controls button.active{background:#e6f0ff;color:#274b73;border-color:#e3f0ff}.caption{text-align:center;font-size:11px;color:#a7b9d9;margin:9px 0 0}.overlay{position:absolute;z-index:4;inset:0;display:none;place-items:center;background:#0c1936bb;backdrop-filter:blur(5px);padding:24px}.overlay.show{display:grid}.card{width:min(100%,340px);background:linear-gradient(145deg,#334f87,#202c55);border:1px solid #889bdc80;border-radius:25px;box-shadow:0 15px 50px #0a1738ba;text-align:center;padding:27px 22px}.card h2{font-size:29px;margin:9px 0;letter-spacing:-1px;color:#fff3bf}.card p{font-weight:500;color:#cbd7f6;line-height:1.5}.overlay button{display:block;width:100%;background:#efdc9c;color:#344273;border:0;font-size:16px}.overlay button.alt{margin-top:9px;background:#486090;color:#fff}.mini{font-size:42px}.meter{position:absolute;left:13px;right:13px;top:10px;height:6px;background:#304c72;border-radius:5px;overflow:hidden;z-index:2}.meter i{display:block;height:100%;background:linear-gradient(90deg,#5ae2cf,#f2e5a4);width:0}.pause{margin-left:5px;border:0;color:#b6c8e9;background:none;cursor:pointer;font-size:19px}
+</style></head><body><main><header><div><h1>LANE LAB</h1><small id="level">LITTLE ARCADE</small></div><div class="score"><div><strong id="crew">5</strong><span>CREW</span></div><div><strong id="coins">0</strong><span>STARS</span></div><button id="pause" class="pause" aria-label="Pause">Ⅱ</button></div></header><div class="scene"><canvas id="game" width="900" height="1260" aria-label="Three-lane arcade. Tap the left, center or right lane."></canvas><div class="meter"><i id="progress"></i></div></div><footer><div class="controls"><button data-lane="0">← Left</button><button data-lane="1">● Center</button><button data-lane="2">Right →</button></div><p class="caption">Pick upgrades · Clear toy blocks · Grow your crew</p></footer>
+<div class="overlay show" id="overlay" role="dialog" aria-modal="true"><div class="card"><div class="mini" id="medal">🤖</div><h2 id="title">Little robots. Big plans.</h2><p id="desc">Pick a lane. Collect green upgrades, avoid traps, and clear the colorful toy blocks. Each level is a quick little puzzle.</p><button id="primary">Play</button><button id="secondary" class="alt" hidden>Restart</button></div></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),cv=$('game'),g=cv.getContext('2d'),W=450,H=630,XS=[97,225,353],PY=522,SAVE='team-bumblefuckery:lane-lab:v1';
+const gate=(kind,n)=>({kind,n}),a=n=>gate('plus',n),m=n=>gate('times',n),b=n=>gate('block',n),h=n=>gate('minus',n);
+const LEVELS=[
+{name:'Sunny Circuit',start:5,goal:24,speed:112,sky:'#304d7b',road:'#3b638c',rows:[[a(4),a(8),b(4)],[m(2),b(14),a(5)],[b(12),a(10),h(4)],[a(6),m(2),b(18)],[b(24),a(9),m(2)],[a(8),b(21),a(12)]]},
+{name:'Mint Maze',start:7,goal:46,speed:122,sky:'#28767b',road:'#358b87',rows:[[b(9),a(8),m(2)],[a(10),h(5),b(18)],[m(2),b(26),a(12)],[b(18),a(14),h(10)],[a(9),m(2),b(30)],[h(14),a(15),b(42)],[b(45),a(18),m(2)]]},
+{name:'Candy Canyon',start:8,goal:70,speed:133,sky:'#705d9b',road:'#8373ac',rows:[[a(16),b(7),m(2)],[b(24),m(2),a(12)],[a(18),h(8),b(30)],[m(2),a(15),b(35)],[b(40),h(20),a(20)],[a(17),b(55),m(2)],[m(2),b(65),a(24)],[b(72),a(28),h(18)]]},
+{name:'Aurora Arcade',start:10,goal:105,speed:146,sky:'#273b6f',road:'#435b97',rows:[[m(2),a(18),b(14)],[a(24),b(33),h(7)],[m(2),b(40),a(18)],[h(20),a(26),m(2)],[b(55),a(24),h(22)],[a(31),m(2),b(72)],[b(90),a(30),m(2)],[m(2),h(24),b(110)],[a(35),b(120),m(2)]]}
+];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rowGap=190;
+let saved={unlocked:0,stars:0,bests:[]};try{let q=JSON.parse(localStorage.getItem(SAVE));if(q&&Number.isInteger(q.unlocked)&&q.unlocked>=0&&q.unlocked<LEVELS.length&&Number.isFinite(q.stars)&&Array.isArray(q.bests))saved=q}catch{}
+let s,screen='intro',last=performance.now(),swipe=null,particles=[];
+function make(n){return {level:n,lane:1,x:XS[1],crew:LEVELS[n].start,stars:0,distance:0,row:0,flash:0,outcome:'',time:0}}
+s=make(saved.unlocked);
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(saved))}catch{}}
+function level(){return LEVELS[s.level]}
+function show(mode,title,desc,primary,secondary='',icon='🤖'){screen=mode;$('title').textContent=title;$('desc').textContent=desc;$('primary').textContent=primary;$('secondary').textContent=secondary;$('secondary').hidden=!secondary;$('medal').textContent=icon;$('overlay').classList.add('show')}
+function begin(n=s.level){s=make(n);particles=[];screen='play';$('overlay').classList.remove('show');hud()}
+function pause(){if(screen==='play')show('pause','Taking a break?','Your run is paused. Jump back in whenever you want.','Resume','Restart level','✨')}
+function resume(){screen='play';$('overlay').classList.remove('show')}
+function choose(lane){if(screen!=='play')return;s.lane=clamp(lane,0,2);hud()}
+function pop(text,col,x=XS[s.lane],y=PY-28){particles.push({text,col,x,y,life:1})}
+function resolve(gate){
+ let before=s.crew;
+ if(gate.kind==='plus')s.crew+=gate.n;
+ else if(gate.kind==='times')s.crew*=gate.n;
+ else if(gate.kind==='minus')s.crew-=gate.n;
+ else if(gate.kind==='block'){if(s.crew>=gate.n){s.stars+=gate.n;pop('+'+gate.n+' ★','#ffe0a0');s.outcome='Block cleared';}else{s.crew-=gate.n;pop('BLOCKED','#ffb6bd')}}
+ s.crew=clamp(s.crew,0,999);
+ if(gate.kind!=='block')pop((s.crew>=before?'+':'')+(s.crew-before)+' crew',s.crew>=before?'#affbdc':'#ffc1c1');
+ s.flash=.25;
+}
+function endRun(){
+ if(s.crew>=level().goal){let stars=s.stars+Math.floor(s.crew/10),old=saved.bests[s.level]||0;saved.bests[s.level]=Math.max(old,s.crew);saved.stars+=stars;saved.unlocked=Math.max(saved.unlocked,Math.min(LEVELS.length-1,s.level+1));save();
+  show('win',s.level===LEVELS.length-1?'Arcade complete!':'Level complete!',s.crew+' robots arrived · '+stars+' stars earned. '+(s.level===LEVELS.length-1?'Try a new personal best.':'Next: '+LEVELS[s.level+1].name),s.level===LEVELS.length-1?'Replay final level':'Next level','Replay level','🏆')
+ }else show('fail','Almost there!',s.crew+' robots reached the exit. The goal was '+level().goal+'. Try a different sequence of upgrades.','Try again','','🌱')
+}
+function tick(dt){
+ if(screen!=='play')return;s.time+=dt;s.flash=Math.max(0,s.flash-dt);s.x+=(XS[s.lane]-s.x)*Math.min(1,dt*15);s.distance+=level().speed*dt;
+ while(s.row<level().rows.length&&s.distance>=s.row*rowGap+350){resolve(level().rows[s.row][s.lane]);s.row++;if(s.crew===0){show('fail','Crew needs a reboot!','Pick a different lane and build up your robots first.','Try again','','🌱');break}}
+ if(screen==='play'&&s.row===level().rows.length&&s.distance>=((s.row-1)*rowGap+470))endRun();
+ particles.forEach(p=>p.life-=dt);particles=particles.filter(p=>p.life>0)
+}
+function box(x,y,w,h,r,col,stroke){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=col;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke()}}
+function ell(x,y,rx,ry,col){g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=col;g.fill()}
+function txt(t,x,y,size,col='#fff',weight=900){g.font=weight+' '+size+'px system-ui';g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
+function robot(x,y,scale=1,color='#88f1d5'){g.save();g.translate(x,y);g.scale(scale,scale);ell(0,9,13,5,'#132b4965');box(-9,-8,18,18,5,color,'#344d70');box(-12,-19,24,16,5,'#e8faff','#344d70');box(-8,-16,16,9,3,'#263c65');ell(-4,-12,1.8,2,'#82f2d4');ell(4,-12,1.8,2,'#82f2d4');box(-3,-24,6,6,3,'#f5d78b');box(-7,7,5,6,2,'#46628b');box(2,7,5,6,2,'#46628b');g.restore()}
+function renderGate(v,x,y,lane){
+ if(y<0||y>H+60)return;const good=v.kind==='plus'||v.kind==='times',block=v.kind==='block',col=block?'#d4a35e':good?'#51bfa7':'#cd7790';let label=v.kind==='plus'?'+'+v.n:v.kind==='times'?'×'+v.n:v.kind==='minus'?'−'+v.n:'🧱 '+v.n;
+ g.globalAlpha=.35;box(x-53,y-4,106,48,12,'#0c1835');g.globalAlpha=1;box(x-53,y-24,106,55,10,col,'#ffffff86');box(x-47,y-18,94,40,7,block?'#9b633f':good?'#216f69':'#9d4865');txt(label,x,y,23);txt(block?'CLEAR':good?'BOOST':'TRAP',x,y+23,8,'#fff9e5',850)
+ if(block&&lane===s.lane&&y>310&&y<PY-20){for(let i=0;i<Math.min(8,s.crew);i++){let t=(s.time*2.2+i*.13)%1;ell(s.x+(i%3-1)*8+(x-s.x)*t,PY-35+(y-PY+35)*t,3,5,'#ffeea2')}}
+}
+function draw(){
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,W,H);
+ let grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,level().sky);grad.addColorStop(1,'#152746');g.fillStyle=grad;g.fillRect(0,0,W,H);
+ // A floating original arcade track, luminous lane edges, drifting scenery.
+ box(28,0,394,H,16,level().road,'#91b5e06f');for(let i=0;i<3;i++)box(XS[i]-53,0,106,H,8, i===s.lane?'#b8e3fe20':'#142c4f20');
+ for(let x of [161,289])for(let i=0;i<11;i++)box(x-2,((i*65+s.distance*.7)%715)-40,4,28,2,'#c7e6f46e');
+ for(let i=0;i<16;i++){let x=i%2?435:14,y=((i*83+s.distance*.45)%700)-30;ell(x,y,4+i%3,5+i%3,'#a6ceca70')}
+ for(let i=s.row;i<level().rows.length;i++){let y=PY+s.distance-(i*rowGap+350);if(y< -40)break;if(y>H+60)continue;level().rows[i].forEach((v,j)=>renderGate(v,XS[j],y,j))}
+ let shown=Math.min(22,s.crew);for(let i=shown-1;i>=0;i--){const row=Math.floor(i/5),n=i%5;robot(s.x+(n-2)*15,PY+row*12+Math.sin(s.time*8+i)*1.7,.68,i%4===0?'#f2d68e':'#88f1d5')}
+ box(s.x-27,PY-53,54,26,10,'#1b3e62','#c7eadf');txt(s.crew,s.x,PY-40,18,'#f9ffec');
+ if(s.flash>0){g.globalAlpha=s.flash*.27;g.fillStyle='#d5fdea';g.fillRect(0,0,W,H);g.globalAlpha=1}
+ particles.forEach(p=>{g.globalAlpha=Math.min(1,p.life*3);txt(p.text,p.x,p.y-(1-p.life)*55,17,p.col);g.globalAlpha=1})
+}
+function hud(){$('level').textContent=(s.level+1)+' / '+LEVELS.length+' · '+level().name.toUpperCase();$('crew').textContent=s.crew;$('coins').textContent=saved.stars+(screen==='win'?0:s.stars);$('progress').style.width=Math.min(100,s.row/level().rows.length*100)+'%';document.querySelectorAll('[data-lane]').forEach(b=>b.classList.toggle('active',Number(b.dataset.lane)===s.lane))}
+$('primary').onclick=()=>screen==='pause'?resume():screen==='win'&&s.level<LEVELS.length-1?begin(s.level+1):begin();
+$('secondary').onclick=()=>begin();$('pause').onclick=pause;
+document.querySelectorAll('[data-lane]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.lane)));
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);swipe=e.clientX;const r=cv.getBoundingClientRect();choose(clamp(Math.floor((e.clientX-r.left)/r.width*3),0,2))});cv.addEventListener('pointermove',e=>{if(swipe!==null&&Math.abs(e.clientX-swipe)>35){choose(s.lane+Math.sign(e.clientX-swipe));swipe=e.clientX}});cv.addEventListener('pointerup',()=>swipe=null);cv.addEventListener('pointercancel',()=>swipe=null);
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();choose(s.lane-1)}else if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();choose(s.lane+1)}else if(e.key==='Escape')pause()});window.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;tick(dt);draw();hud();requestAnimationFrame(frame)}hud();requestAnimationFrame(frame);
+</script></body></html>
