@@ -28,3 +28,6 @@ Bumbletown is a walkable original game hub: tap or drag to steer your avatar int
 - No microtransactions, imposed scarcity outside the level's own mechanics, manipulative monetization, forced interruptions, or punishment for taking a break.
 
 Pull requests and changes should identify the actual playable behavior, how it was tested, and what remains unfinished.
+
+## Offline phone build
+The [mobile packaging project and Codex handoff](mobile/README.md) bundles all three games and Bumbletown inside an offline native app container. Asset staging has passed; the actual signed mobile binaries and hardware tests are the next checkpoint.
