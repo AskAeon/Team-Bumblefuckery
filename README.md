@@ -10,9 +10,13 @@ Small, satisfying, low-friction games designed for a few minutes of decompressio
 
 - [Fish Camp prototype](games/fish-camp/Big%20Brain%20-%20Fish%20Camp.html)
 - [Fishery prototype](games/fish-camp/Fishery.html)
+- [Play the collection locally using the HTML launcher](index.html)
+- [Fishery: Frontier Works](games/fish-camp/Frontier%20Works.html) — four regional contracts
+- [Goldworks: Riverbed Rush](games/goldworks/Goldworks.html) — four mining contracts
+- [Lane Lab](games/lane-lab/Lane%20Lab.html) — four three-lane arcade stages
 - [Game design and builder handoff](games/DESIGN.md)
 
-The HTML prototypes are standalone, experimental starting points; download/clone and open locally in a browser, or serve the folder locally. They're not finished commercial products. The design document is a proposed roadmap.
+The HTML prototypes are standalone, experimental starting points; download/clone and open locally in a browser, or serve the folder locally. They're not finished commercial products. All three new prototypes have runnable Node VM regression harnesses; real-device visual/touch testing remains outstanding. The design document distinguishes implemented features from the ambitious roadmap.
 
 ## Principles
 
@@ -21,6 +25,6 @@ The HTML prototypes are standalone, experimental starting points; download/clone
 - Depth comes from connected systems, not overwhelming players.
 - Make original art, levels, names, and sound; do not lift existing game assets.
 - No bait-and-switch advertising. Record the actual game.
-- No manipulative monetization, forced interruptions, or punishment for taking a break.
+- No microtransactions, imposed scarcity outside the level's own mechanics, manipulative monetization, forced interruptions, or punishment for taking a break.
 
 Pull requests and changes should identify the actual playable behavior, how it was tested, and what remains unfinished.
