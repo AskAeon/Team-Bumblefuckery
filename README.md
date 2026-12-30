@@ -10,13 +10,13 @@ Small, satisfying, low-friction games designed for a few minutes of decompressio
 
 - [Fish Camp prototype](games/fish-camp/Big%20Brain%20-%20Fish%20Camp.html)
 - [Fishery prototype](games/fish-camp/Fishery.html)
-- [Play the collection locally using the HTML launcher](index.html)
+- [Walk into Bumbletown using the HTML launcher](index.html)
 - [Fishery: Frontier Works](games/fish-camp/Frontier%20Works.html) — four regional contracts
 - [Goldworks: Riverbed Rush](games/goldworks/Goldworks.html) — four mining contracts
 - [Lane Lab](games/lane-lab/Lane%20Lab.html) — four three-lane arcade stages
 - [Game design and builder handoff](games/DESIGN.md)
 
-The HTML prototypes are standalone, experimental starting points; download/clone and open locally in a browser, or serve the folder locally. They're not finished commercial products. All three new prototypes have runnable Node VM regression harnesses; real-device visual/touch testing remains outstanding. The design document distinguishes implemented features from the ambitious roadmap.
+Bumbletown is a walkable original game hub: tap or drag to steer your avatar into each district and play its game, then return home. [Direct game catalog](catalog.html) is an accessible shortcut. The HTML prototypes are standalone, experimental starting points; download/clone and open locally in a browser, or serve the folder locally. They're not finished commercial products. All three new prototypes have runnable Node VM regression harnesses; real-device visual/touch testing remains outstanding. The design document distinguishes implemented features from the ambitious roadmap.
 
 ## Principles
 
