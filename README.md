@@ -1,0 +1,26 @@
+# Team Bumblefuckery
+
+Original games, creative prototypes, and experiments. Audacious ambition, playable results, and a healthy appreciation for ridiculous ideas.
+
+**Public workspace.** Only intentionally public original work belongs here. Keep private household apps and data, personal images, account information, credentials, private research, third-party game files, and internal Git histories out of this repository. Review anything before publishing. Public visibility is not a grant of an open-source license; a project-specific license can be selected separately.
+
+## First project: Honest Little Games
+
+Small, satisfying, low-friction games designed for a few minutes of decompression or a longer idle session. The game shown in the preview should be the game people actually play.
+
+- [Fish Camp prototype](games/fish-camp/Big%20Brain%20-%20Fish%20Camp.html)
+- [Fishery prototype](games/fish-camp/Fishery.html)
+- [Game design and builder handoff](games/DESIGN.md)
+
+The HTML prototypes are standalone, experimental starting points; download/clone and open locally in a browser, or serve the folder locally. They're not finished commercial products. The design document is a proposed roadmap.
+
+## Principles
+
+- Build the fun first, then extend it.
+- Prefer simple inputs and satisfying feedback over complex controls.
+- Depth comes from connected systems, not overwhelming players.
+- Make original art, levels, names, and sound; do not lift existing game assets.
+- No bait-and-switch advertising. Record the actual game.
+- No manipulative monetization, forced interruptions, or punishment for taking a break.
+
+Pull requests and changes should identify the actual playable behavior, how it was tested, and what remains unfinished.
